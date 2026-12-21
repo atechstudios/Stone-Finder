@@ -60,15 +60,15 @@
       <h2 class="hs-stone-name" id="hs-res-stone"></h2>
       <p class="hs-stone-desc" id="hs-res-desc"></p>
       <a href="https://hobastones.com" target="_blank" rel="noopener" id="hs-res-link" class="hs-shop-btn">Shop Matching Pieces →</a>
-      <div class="hs-share-note" id="hs-share-note">Screenshot your match &amp; tag @hoba_stones on Instagram!</div>
+      <div class="hs-share-note" id="hs-share-note">Screenshot your match &amp; tag <a href="https://instagram.com" target="_blank" rel="noopener" style="color:#8c6d46;font-weight:700;text-decoration:underline;">@hoba_stones</a> on Instagram!</div>
     </div>
   </div>
   <div class="hs-footer">Created by Nature, Designed by You • Hoba Stones</div>
   <script>
    var hsLang = 'en', hsCurrentSign = null, hsStoreBase = '';
     var hsUi = {
-      en: { brandTag: 'HOBA STONES • STONE FINDER', langBtn: 'عربي', title: 'Find Your Natural Stone', subtitle: 'Enter your birthday or select your zodiac sign to discover the gemstone aligned with your energy.', tabBday: 'By Birthday', tabZodiac: 'By Zodiac Sign', revealBtn: 'Reveal My Stone', shopBtn: 'Shop Matching Pieces →', shareNote: 'Screenshot your match & tag @hoba_stones on Instagram!', months: ['January','February','March','April','May','June','July','August','September','October','November','December'] },
-      ar: { brandTag: 'هوبا ستونز • اكتشف حجرك', langBtn: 'English', title: 'اعرف الحجر الطبيعي المناسب ليك', subtitle: 'اختار تاريخ ميلادك أو برجك عشان تكتشف الحجر الكريم اللي بيعبر عن طاقتك وشخصيتك.', tabBday: 'بتاريخ الميلاد', tabZodiac: 'بالبرج الفلكي', revealBtn: 'اكتشف حجري', shopBtn: 'تسوق قطع هذا الحجر ←', shareNote: 'خد سكرين شوت واعملنا منشن على إنستجرام @hoba_stones!', months: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] }
+      en: { brandTag: 'HOBA STONES • STONE FINDER', langBtn: 'عربي', title: 'Find Your Natural Stone', subtitle: 'Enter your birthday or select your zodiac sign to discover the gemstone aligned with your energy.', tabBday: 'By Birthday', tabZodiac: 'By Zodiac Sign', revealBtn: 'Reveal My Stone', shopBtn: 'Shop Matching Pieces →', shareNote: 'Screenshot your match & tag <a href="https://instagram.com" target="_blank" rel="noopener" style="color:#8c6d46;font-weight:700;text-decoration:underline;">@hoba_stones</a> on Instagram!', months: ['January','February','March','April','May','June','July','August','September','October','November','December'] },
+      ar: { brandTag: 'هوبا ستونز • اكتشف حجرك', langBtn: 'English', title: 'اعرف الحجر الطبيعي المناسب ليك', subtitle: 'اختار تاريخ ميلادك أو برجك عشان تكتشف الحجر الكريم اللي بيعبر عن طاقتك وشخصيتك.', tabBday: 'بتاريخ الميلاد', tabZodiac: 'بالبرج الفلكي', revealBtn: 'اكتشف حجري', shopBtn: 'تسوق قطع هذا الحجر ←', shareNote: 'خد سكرين شوت واعملنا منشن على إنستجرام <a href="https://instagram.com" target="_blank" rel="noopener" style="color:#8c6d46;font-weight:700;text-decoration:underline;" dir="ltr">@hoba_stones</a>!', months: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] }
     };
     var hsStones = {
       aries: { en: { sign: 'Aries (Mar 21 – Apr 19)', stone: 'Red Agate & Carnelian', desc: 'Fuel your natural leadership. Red Agate boosts courage, vitality, and bold action when starting new chapters.' }, ar: { sign: 'برج الحمل (٢١ مارس – ١٩ أبريل)', stone: 'العقيق الأحمر (كارنيليان)', desc: 'يعزز طاقتك القيادية وشجاعتك، ويمنحك الحماس والحيوية للانطلاق في بدايات جديدة بثقة.' }, query: 'https://hobastones.com/products/%D8%B3%D8%A8%D8%AD%D9%87-%D8%B9%D9%82%D9%8A%D9%82' },
@@ -119,8 +119,8 @@ document.getElementById('hs-tab-bday').textContent = t.tabBday;
 document.getElementById('hs-tab-zodiac').textContent = t.tabZodiac;
 document.getElementById('hs-find-bday-btn').textContent = t.revealBtn;
 document.getElementById('hs-find-zodiac-btn').textContent = t.revealBtn;
-document.getElementById('hs-share-note').textContent = t.shareNote;
-hsPopulate();
+document.getElementById('hs-share-note').innerHTML = t.shareNote;
+  hsPopulate();
 if (hsCurrentSign) hsRender(hsCurrentSign);
 }
 function hsSwitchTab(tab) {
