@@ -4,246 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hoba Stones | Find Your Natural Stone</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      padding: 20px 16px;
-      background: #f5efe6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", sans-serif;
-    }
-    .hs-top-nav {
-      margin-bottom: 14px;
-      text-align: center;
-    }
-    .hs-top-nav a {
-      color: #4a3f35;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      margin: 0 12px;
-      transition: color 0.2s;
-    }
-    .hs-top-nav a:hover {
-      color: #8c6d46;
-    }
-    .hs-finder-container {
-      width: 100%;
-      max-width: 640px;
-      padding: 28px 24px;
-      background: #fdfbf7;
-      border: 1px solid #e6dfd3;
-      border-radius: 18px;
-      color: #2c2621;
-      box-shadow: 0 10px 30px rgba(44, 38, 33, 0.08);
-      text-align: center;
-    }
-    .hs-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .hs-badge {
-      font-size: 11px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #8c6d46;
-      font-weight: 700;
-    }
-    .hs-lang-btn {
-      background: #efe9de;
-      border: 1px solid #d8cebe;
-      color: #4a3f35;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .hs-lang-btn:hover {
-      background: #e2d8c7;
-    }
-    .hs-title {
-      font-size: 26px;
-      margin: 0 0 8px;
-      color: #1f1a16;
-      font-weight: 700;
-    }
-    .hs-subtitle {
-      font-size: 15px;
-      color: #6b5e53;
-      margin: 0 0 22px;
-      line-height: 1.55;
-    }
-    .hs-tabs {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-    .hs-tab {
-      flex: 1;
-      max-width: 200px;
-      padding: 11px 14px;
-      border: 1px solid #d8cebe;
-      background: #fff;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      color: #5c5046;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .hs-tab.active {
-      background: #2c2621;
-      color: #fdfbf7;
-      border-color: #2c2621;
-    }
-    .hs-input-group {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .hs-select {
-      padding: 12px 14px;
-      border: 1px solid #cfc3b0;
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fff;
-      color: #2c2621;
-      min-width: 145px;
-      cursor: pointer;
-    }
-    .hs-cta-btn {
-      padding: 12px 24px;
-      background: #8c6d46;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .hs-cta-btn:hover {
-      background: #735836;
-    }
-    .hs-result-card {
-      display: none;
-      margin-top: 24px;
-      padding: 24px 20px;
-      background: #fff;
-      border: 1px solid #e6dfd3;
-      border-radius: 14px;
-      animation: hsFadeIn 0.35s ease;
-    }
-    @keyframes hsFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hs-sign-pill {
-      display: inline-block;
-      padding: 5px 14px;
-      background: #f5efe6;
-      color: #8c6d46;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .hs-stone-name {
-      font-size: 24px;
-      font-weight: 700;
-      color: #1f1a16;
-      margin: 4px 0 10px;
-    }
-    .hs-stone-desc {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #4a3f35;
-      max-width: 500px;
-      margin: 0 auto 20px;
-    }
-    .hs-shop-btn {
-      display: inline-block;
-      padding: 13px 28px;
-      background: #2c2621;
-      color: #fff !important;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
-      transition: background 0.2s;
-    }
-    .hs-shop-btn:hover {
-      background: #463c34;
-    }
-    .hs-share-note {
-      margin-top: 14px;
-      font-size: 12px;
-      color: #8a7c70;
-    }
-    .hs-footer {
-      margin-top: 18px;
-      font-size: 12px;
-      color: #8a7c70;
-      text-align: center;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 16px; background: #f5efe6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif; }
+    .hs-top-nav { margin-bottom: 14px; text-align: center; }
+    .hs-top-nav a { color: #4a3f35; text-decoration: none; font-size: 13px; font-weight: 600; margin: 0 12px; }
+    .hs-finder-container { width: 100%; max-width: 640px; padding: 28px 24px; background: #fdfbf7; border: 1px solid #e6dfd3; border-radius: 18px; color: #2c2621; box-shadow: 0 10px 30px rgba(44, 38, 33, 0.08); text-align: center; }
+    .hs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .hs-badge { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #8c6d46; font-weight: 700; }
+    .hs-lang-btn { background: #efe9de; border: 1px solid #d8cebe; color: #4a3f35; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
+    .hs-title { font-size: 26px; margin: 0 0 8px; color: #1f1a16; font-weight: 700; }
+    .hs-subtitle { font-size: 15px; color: #6b5e53; margin: 0 0 22px; line-height: 1.55; }
+    .hs-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    .hs-tab { flex: 1; max-width: 200px; padding: 11px 14px; border: 1px solid #d8cebe; background: #fff; border-radius: 10px; font-size: 14px; font-weight: 600; font-family: inherit; color: #5c5046; cursor: pointer; }
+    .hs-tab.active { background: #2c2621; color: #fdfbf7; border-color: #2c2621; }
+    .hs-input-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .hs-select { padding: 12px 14px; border: 1px solid #cfc3b0; border-radius: 10px; font-size: 15px; font-family: inherit; background: #fff; color: #2c2621; min-width: 145px; cursor: pointer; }
+    .hs-cta-btn { padding: 12px 24px; background: #8c6d46; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; }
+    .hs-result-card { display: none; margin-top: 24px; padding: 24px 20px; background: #fff; border: 1px solid #e6dfd3; border-radius: 14px; }
+    .hs-sign-pill { display: inline-block; padding: 5px 14px; background: #f5efe6; color: #8c6d46; border-radius: 20px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+    .hs-stone-name { font-size: 24px; font-weight: 700; color: #1f1a16; margin: 4px 0 10px; }
+    .hs-stone-desc { font-size: 15px; line-height: 1.65; color: #4a3f35; max-width: 500px; margin: 0 auto 20px; }
+    .hs-shop-btn { display: inline-block; padding: 13px 28px; background: #2c2621; color: #fff !important; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 15px; }
+    .hs-share-note { margin-top: 14px; font-size: 12px; color: #8a7c70; }
+    .hs-footer { margin-top: 18px; font-size: 12px; color: #8a7c70; text-align: center; }
   </style>
 </head>
 <body>
-
   <div class="hs-top-nav">
     <a href="https://hobastones.com" target="_blank" rel="noopener">← Visit Hoba Stones Store</a>
     <a href="https://instagram.com" target="_blank" rel="noopener">@hoba_stones</a>
   </div>
-
   <div id="hoba-stone-finder" class="hs-finder-container" dir="ltr">
     <div class="hs-header">
       <span class="hs-badge" id="hs-brand-tag">HOBA STONES • STONE FINDER</span>
-      <button type="button" class="hs-lang-btn" id="hs-lang-toggle">عربي</button>
+      <button type="button" class="hs-lang-btn" id="hs-lang-toggle" onclick="hsToggleLang()">عربي</button>
     </div>
-
     <h1 class="hs-title" id="hs-title">Find Your Natural Stone</h1>
     <p class="hs-subtitle" id="hs-subtitle">Enter your birthday or select your zodiac sign to discover the gemstone aligned with your energy.</p>
-
     <div class="hs-tabs">
-      <button type="button" class="hs-tab active" id="hs-tab-bday">By Birthday</button>
-      <button type="button" class="hs-tab" id="hs-tab-zodiac">By Zodiac Sign</button>
+      <button type="button" class="hs-tab active" id="hs-tab-bday" onclick="hsSwitchTab('bday')">By Birthday</button>
+      <button type="button" class="hs-tab" id="hs-tab-zodiac" onclick="hsSwitchTab('zodiac')">By Zodiac Sign</button>
     </div>
-
-    <!-- Birthday Mode -->
     <div id="hs-bday-panel" class="hs-input-group">
       <select id="hs-month" class="hs-select" aria-label="Birth Month"></select>
       <select id="hs-day" class="hs-select" aria-label="Birth Day"></select>
-      <button type="button" class="hs-cta-btn" id="hs-find-bday-btn">Reveal My Stone</button>
+      <button type="button" class="hs-cta-btn" id="hs-find-bday-btn" onclick="hsFindByBirthday()">Reveal My Stone</button>
     </div>
-
-    <!-- Zodiac Mode -->
     <div id="hs-zodiac-panel" class="hs-input-group" style="display:none;">
       <select id="hs-zodiac-select" class="hs-select" aria-label="Zodiac Sign"></select>
-      <button type="button" class="hs-cta-btn" id="hs-find-zodiac-btn">Reveal My Stone</button>
+      <button type="button" class="hs-cta-btn" id="hs-find-zodiac-btn" onclick="hsFindByZodiac()">Reveal My Stone</button>
     </div>
-
-    <!-- Result Card -->
     <div id="hs-result" class="hs-result-card">
       <div class="hs-sign-pill" id="hs-res-sign"></div>
       <h2 class="hs-stone-name" id="hs-res-stone"></h2>
@@ -252,55 +63,87 @@
       <div class="hs-share-note" id="hs-share-note">Screenshot your match &amp; tag @hoba_stones on Instagram!</div>
     </div>
   </div>
-
   <div class="hs-footer">Created by Nature, Designed by You • Hoba Stones</div>
-
   <script>
-  (function() {
-    let lang = 'en';
-    let currentSignKey = null;
-
-    const uiText = {
-      en: {
-        brandTag: 'HOBA STONES • STONE FINDER',
-        langBtn: 'عربي',
-        title: 'Find Your Natural Stone',
-        subtitle: 'Enter your birthday or select your zodiac sign to discover the gemstone aligned with your energy.',
-        tabBday: 'By Birthday',
-        tabZodiac: 'By Zodiac Sign',
-        revealBtn: 'Reveal My Stone',
-        shopBtn: 'Shop Matching Pieces →',
-        shareNote: 'Screenshot your match & tag @hoba_stones on Instagram!',
-        months: ['January','February','March','April','May','June','July','August','September','October','November','December']
-      },
-      ar: {
-        brandTag: 'هوبا ستونز • اكتشف حجرك',
-        langBtn: 'English',
-        title: 'اعرف الحجر الطبيعي المناسب ليك',
-        subtitle: 'اختار تاريخ ميلادك أو برجك عشان تكتشف الحجر الكريم اللي بيعبر عن طاقتك وشخصيتك.',
-        tabBday: 'بتاريخ الميلاد',
-        tabZodiac: 'بالبرج الفلكي',
-        revealBtn: 'اكتشف حجري',
-        shopBtn: 'تسوق قطع هذا الحجر ←',
-        shareNote: 'خد سكرين شوت واعملنا منشن على إنستجرام @hoba_stones!',
-        months: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
-      }
+    var hsLang = 'en', hsCurrentSign = null, hsStoreBase = 'https://hobastones.com';
+    var hsUi = {
+      en: { brandTag: 'HOBA STONES • STONE FINDER', langBtn: 'عربي', title: 'Find Your Natural Stone', subtitle: 'Enter your birthday or select your zodiac sign to discover the gemstone aligned with your energy.', tabBday: 'By Birthday', tabZodiac: 'By Zodiac Sign', revealBtn: 'Reveal My Stone', shopBtn: 'Shop Matching Pieces →', shareNote: 'Screenshot your match & tag @hoba_stones on Instagram!', months: ['January','February','March','April','May','June','July','August','September','October','November','December'] },
+      ar: { brandTag: 'هوبا ستونز • اكتشف حجرك', langBtn: 'English', title: 'اعرف الحجر الطبيعي المناسب ليك', subtitle: 'اختار تاريخ ميلادك أو برجك عشان تكتشف الحجر الكريم اللي بيعبر عن طاقتك وشخصيتك.', tabBday: 'بتاريخ الميلاد', tabZodiac: 'بالبرج الفلكي', revealBtn: 'اكتشف حجري', shopBtn: 'تسوق قطع هذا الحجر ←', shareNote: 'خد سكرين شوت واعملنا منشن على إنستجرام @hoba_stones!', months: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] }
     };
-
-    const stonesData = {
-      aries: {
-        en: { sign: 'Aries (Mar 21 – Apr 19)', stone: 'Carnelian & Red Jasper', desc: 'Fuel your natural leadership. Carnelian boosts courage, vitality, and bold action when starting new chapters.' },
-        ar: { sign: 'برج الحمل (٢١ مارس – ١٩ أبريل)', stone: 'العقيق الأحمر (كارنيليان)', desc: 'يعزز طاقتك القيادية وشجاعتك، ويمنحك الحماس والحيوية للانطلاق في بدايات جديدة بثقة.' },
-        url: 'https://hobastones.com'
-      },
-      taurus: {
-        en: { sign: 'Taurus (Apr 20 – May 20)', stone: 'Malachite & Green Aventurine', desc: 'Grounded and abundant. Malachite attracts prosperity, emotional stability, and calm resilience.' },
-        ar: { sign: 'برج الثور (٢٠ أبريل – ٢٠ مايو)', stone: 'الملاكيت والأفنتورين الأخضر', desc: 'حجر الثبات والوفرة؛ يساعد على التوازن العاطفي والهدوء النفسي وجذب الطاقة الإيجابية.' },
-        url: 'https://hobastones.com'
-      },
-      gemini: {
-        en: { sign: 'Gemini (May 21 – Jun 20)', stone: 'Citrine & Tiger Eye', desc: 'Sharpens mental clarity, confident communication, and creative focus for your fast-moving mind.' },
-        ar: { sign: 'برج الجوزاء (٢١ مايو – ٢٠ يونيو)', stone: 'السترين وعين النمر', desc: 'يعزز صفاء الذهن، قوة التركيز، والثقة في التعبير والتواصل مع الآخرين.' },
-        url: 'https://hobastones.com'
-      },
-      cancer: {
+    var hsStones = {
+      aries: { en: { sign: 'Aries (Mar 21 – Apr 19)', stone: 'Carnelian & Red Jasper', desc: 'Fuel your natural leadership. Carnelian boosts courage, vitality, and bold action when starting new chapters.' }, ar: { sign: 'برج الحمل (٢١ مارس – ١٩ أبريل)', stone: 'العقيق الأحمر (كارنيليان)', desc: 'يعزز طاقتك القيادية وشجاعتك، ويمنحك الحماس والحيوية للانطلاق في بدايات جديدة بثقة.' }, query: 'carnelian' },
+      taurus: { en: { sign: 'Taurus (Apr 20 – May 20)', stone: 'Malachite & Green Aventurine', desc: 'Grounded and abundant. Malachite attracts prosperity, emotional stability, and calm resilience.' }, ar: { sign: 'برج الثور (٢٠ أبريل – ٢٠ مايو)', stone: 'الملاكيت والأفنتورين الأخضر', desc: 'حجر الثبات والوفرة؛ يساعد على التوازن العاطفي والهدوء النفسي وجذب الطاقة الإيجابية.' }, query: 'malachite' },
+      gemini: { en: { sign: 'Gemini (May 21 – Jun 20)', stone: 'Citrine & Tiger Eye', desc: 'Sharpens mental clarity, confident communication, and creative focus for your fast-moving mind.' }, ar: { sign: 'برج الجوزاء (٢١ مايو – ٢٠ يونيو)', stone: 'السترين وعين النمر', desc: 'يعزز صفاء الذهن، قوة التركيز، والثقة في التعبير والتواصل مع الآخرين.' }, query: 'citrine' },
+      cancer: { en: { sign: 'Cancer (Jun 21 – Jul 22)', stone: 'Natural Pearl & Moonstone', desc: 'Deeply soothing and intuitive. Pearl nurtures emotional peace, inner balance, and gentle strength.' }, ar: { sign: 'برج السرطان (٢١ يونيو – ٢٢ يوليو)', stone: 'اللؤلؤ الطبيعي وحجر القمر', desc: 'حجر الحدس والسكينة؛ يمنحك الهدوء النفسي والتوازن العاطفي ويقوي إحساسك الداخلي.' }, query: 'pearl' },
+      leo: { en: { sign: 'Leo (Jul 23 – Aug 22)', stone: 'Natural Baltic Amber', desc: 'Warm, radiant, and energizing. Real Amber amplifies confidence, joy, and natural charisma.' }, ar: { sign: 'برج الأسد (٢٣ يوليو – ٢٢ أغسطس)', stone: 'الكهرمان الطبيعي (Amber)', desc: 'حجر الدفء والحيوية؛ يمدك بالطاقة الإيجابية، الثقة بالنفس، والحضور الجذاب.' }, query: 'amber' },
+      virgo: { en: { sign: 'Virgo (Aug 23 – Sep 22)', stone: 'Peridot & Moss Agate', desc: 'Brings clarity without overthinking. Peridot refreshes your energy and supports calm, focused growth.' }, ar: { sign: 'برج العذراء (٢٣ أغسطس – ٢٢ سبتمبر)', stone: 'الزبرجد (بيريدوت)', desc: 'يجدد طاقتك الذهنية، يخفف التوتر والتفكير الزائد، ويساعدك على التركيز بهدوء.' }, query: 'peridot' },
+      libra: { en: { sign: 'Libra (Sep 23 – Oct 22)', stone: 'Rose Quartz & Lapis Lazuli', desc: 'Aligns heart and mind. Encourages harmony, genuine connection, and inner peace in every decision.' }, ar: { sign: 'برج الميزان (٢٣ سبتمبر – ٢٢ أكتوبر)', stone: 'الكوارتز الوردي واللازورد', desc: 'يجمع بين طاقة الحب والانسجام وصفاء الفكر، ليساعدك على التوازن في علاقاتك وقراراتك.' }, query: 'quartz' },
+      scorpio: { en: { sign: 'Scorpio (Oct 23 – Nov 21)', stone: 'Black Tourmaline & Obsidian', desc: 'Your ultimate shield. Absorbs negative energy while grounding your intensity and personal power.' }, ar: { sign: 'برج العقرب (٢٣ أكتوبر – ٢١ نوفمبر)', stone: 'التورمالين الأسود والأوبسيديان', desc: 'درع الحماية الأقوى؛ يمتص الطاقة السلبية ويمنحك القوة والثبات الداخلي.' }, query: 'tourmaline' },
+      sagittarius: { en: { sign: 'Sagittarius (Nov 22 – Dec 21)', stone: 'Turquoise & Amethyst', desc: 'A traveler’s stone of wisdom, optimism, and spiritual protection wherever your curiosity leads.' }, ar: { sign: 'برج القوس (٢٢ نوفمبر – ٢١ ديسمبر)', stone: 'الفيروز والجمشت (أماثيست)', desc: 'حجر الحكمة والتفاؤل والحماية في السفر والحركة، يفتح آفاقاً جديدة لطاقتك.' }, query: 'turquoise' },
+capricorn: { en: { sign: 'Capricorn (Dec 22 – Jan 19)', stone: 'Lava Stone & Black Onyx', desc: 'Built for endurance and focus. Grounding volcanic energy that supports discipline and steady success.' }, ar: { sign: 'برج الجدي (٢٢ ديسمبر – ١٩ يناير)', stone: 'حجر اللافا والأونيكس الأسود', desc: 'طاقة أرضية قوية تمنحك الصبر، التركيز، والثبات لتحقيق أهدافك وطموحاتك.' }, query: 'lava' },
+aquarius: { en: { sign: 'Aquarius (Jan 20 – Feb 18)', stone: 'Aquamarine & Labradorite', desc: 'Sparks original ideas and calm mental flow, helping you stay centered while thinking ahead.' }, ar: { sign: 'برج الدلو (٢٠ يناير – ١٨ فبراير)', stone: 'الأكوامارين واللابرادوريت', desc: 'يحفز الإبداع والأفكار المبتكرة مع الحفاظ على الهدوء النفسي وصفاء الذهن.' }, query: 'aquamarine' },
+pisces: { en: { sign: 'Pisces (Feb 19 – Mar 20)', stone: 'Amethyst & Aquamarine', desc: 'Deeply calming and intuitive. Protects your sensitive energy and brings peaceful clarity.' }, ar: { sign: 'برج الحوت (١٩ فبراير – ٢٠ مارس)', stone: 'الجمشت (أماثيست) والأكوامارين', desc: 'يمنحك السكينة العميقة، يحمي طاقتك الحساسة، ويعزز الصفاء الروحي والحدس.' }, query: 'amethyst' }
+};
+function hsPopulate() {
+var mSel = document.getElementById('hs-month'), dSel = document.getElementById('hs-day'), zSel = document.getElementById('hs-zodiac-select');
+var prevM = mSel.value || '0', prevZ = zSel.value || 'aries';
+mSel.innerHTML = '';
+for (var i = 0; i < hsUi[hsLang].months.length; i++) { var opt = document.createElement('option'); opt.value = i; opt.textContent = hsUi[hsLang].months[i]; mSel.appendChild(opt); }
+mSel.value = prevM;
+if (dSel.options.length === 0) { for (var d = 1; d <= 31; d++) { var dOpt = document.createElement('option'); dOpt.value = d; dOpt.textContent = d; dSel.appendChild(dOpt); } }
+zSel.innerHTML = '';
+var keys = Object.keys(hsStones);
+for (var k = 0; k < keys.length; k++) { var zOpt = document.createElement('option'); zOpt.value = keys[k]; zOpt.textContent = hsStones[keys[k]][hsLang].sign; zSel.appendChild(zOpt); }
+zSel.value = prevZ;
+}
+function hsRender(signKey) {
+hsCurrentSign = signKey;
+var item = hsStones[signKey];
+document.getElementById('hs-res-sign').textContent = item[hsLang].sign;
+document.getElementById('hs-res-stone').textContent = item[hsLang].stone;
+document.getElementById('hs-res-desc').textContent = item[hsLang].desc;
+var link = document.getElementById('hs-res-link');
+link.textContent = hsUi[hsLang].shopBtn;
+link.href = hsStoreBase + item.query;
+document.getElementById('hs-result').style.display = 'block';
+}
+function hsToggleLang() {
+hsLang = hsLang === 'en' ? 'ar' : 'en';
+var t = hsUi[hsLang];
+document.getElementById('hoba-stone-finder').setAttribute('dir', hsLang === 'ar' ? 'rtl' : 'ltr');
+document.getElementById('hs-brand-tag').textContent = t.brandTag;
+document.getElementById('hs-lang-toggle').textContent = t.langBtn;
+document.getElementById('hs-title').textContent = t.title;
+document.getElementById('hs-subtitle').textContent = t.subtitle;
+document.getElementById('hs-tab-bday').textContent = t.tabBday;
+document.getElementById('hs-tab-zodiac').textContent = t.tabZodiac;
+document.getElementById('hs-find-bday-btn').textContent = t.revealBtn;
+document.getElementById('hs-find-zodiac-btn').textContent = t.revealBtn;
+document.getElementById('hs-share-note').textContent = t.shareNote;
+hsPopulate();
+if (hsCurrentSign) hsRender(hsCurrentSign);
+}
+function hsSwitchTab(tab) {
+var isBday = tab === 'bday';
+document.getElementById('hs-tab-bday').classList.toggle('active', isBday);
+document.getElementById('hs-tab-zodiac').classList.toggle('active', !isBday);
+document.getElementById('hs-bday-panel').style.display = isBday ? 'flex' : 'none';
+document.getElementById('hs-zodiac-panel').style.display = isBday ? 'none' : 'flex';
+}
+function hsFindByBirthday() {
+var m = parseInt(document.getElementById('hs-month').value, 10) + 1, d = parseInt(document.getElementById('hs-day').value, 10), sign = 'pisces';
+if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) sign = 'aries';
+else if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) sign = 'taurus';
+else if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) sign = 'gemini';
+else if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) sign = 'cancer';
+else if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) sign = 'leo';
+else if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) sign = 'virgo';
+else if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) sign = 'libra';
+else if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) sign = 'scorpio';
+else if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) sign = 'sagittarius';
+else if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) sign = 'capricorn';
+else if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) sign = 'aquarius';
+hsRender(sign);
+}
+function hsFindByZodiac() { hsRender(document.getElementById('hs-zodiac-select').value); }
+hsPopulate();
